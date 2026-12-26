@@ -28,37 +28,16 @@ export function Footer() {
                 <img
                   src={finish.titleAsset}
                   alt="Pitaka"
-                  className="h-11 w-auto object-contain object-left sm:h-12"
+                  className="h-16 w-auto object-contain object-left sm:h-[74px]"
                 />
               </Link>
               <p
-                className="mt-4 max-w-[290px] text-[14px] leading-relaxed"
+                className="mt-2.5 max-w-[290px] text-[14px] leading-relaxed"
                 style={{ color: "var(--pitaka-muted)" }}
               >
                 Every peso, neatly pocketed. A handcrafted, offline-first personal finance
                 wallet built for cash, e-wallets, banks, and PayLater.
               </p>
-              <div className="mt-4 flex items-center gap-2">
-                <span
-                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12px] font-semibold"
-                  style={{
-                    backgroundColor: hexToRgba(finish.accent, 0.08),
-                    color: finish.accent,
-                  }}
-                >
-                  <Icon name="shield" size={13} color={finish.accent} />
-                  100% On-Device
-                </span>
-                <span
-                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12px] font-semibold"
-                  style={{
-                    backgroundColor: hexToRgba(finish.accent, 0.08),
-                    color: finish.accent,
-                  }}
-                >
-                  Finish: {finish.label}
-                </span>
-              </div>
             </div>
 
             {/* Explore */}

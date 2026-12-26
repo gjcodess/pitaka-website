@@ -361,8 +361,8 @@ export function MockupWidgetsPreview() {
       </div>
       <div className="flex flex-col gap-3">
         <img
-          src={WIDGET_PREVIEWS[0].image}
-          alt="Pitaka Quick Log 4×2 Android widget"
+          src={WIDGET_PREVIEWS[2].image}
+          alt="Pitaka Wallets Stack 4×2 Android widget"
           className="pitaka-shadow-soft w-full rounded-2xl border border-black/10 object-cover"
         />
         <div className="grid grid-cols-2 gap-3">
