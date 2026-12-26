@@ -205,10 +205,10 @@ export function AppShowcaseGallery() {
                   src={src}
                   alt={`${item.title} — ${item.caption}`}
                   loading="lazy"
-                  className={`relative z-10 block w-full object-cover ${
+                  className={`relative z-10 block h-auto w-full object-contain ${
                     mode === "posters"
-                      ? "aspect-[9/16] rounded-[21px]"
-                      : "aspect-[9/19.5] rounded-[22px]"
+                      ? "aspect-[1/2] rounded-[21px]"
+                      : "aspect-[1344/2992] rounded-[22px]"
                   }`}
                 />
               </div>
