@@ -130,7 +130,16 @@ export function Footer() {
           >
             <p className="m-0">© {new Date().getFullYear()} Pitaka. All rights reserved.</p>
             <p className="m-0">
-              Crafted with care by <span className="font-semibold" style={{ color: "var(--pitaka-ink)" }}>gjcodes</span>
+              Crafted with care by{" "}
+              <a
+                href="https://github.com/gjcodess"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold no-underline transition-opacity hover:underline hover:opacity-80"
+                style={{ color: "var(--pitaka-ink)" }}
+              >
+                gjcodess
+              </a>
             </p>
           </div>
         </div>
