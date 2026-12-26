@@ -44,7 +44,7 @@ const FAQS = [
   },
   {
     q: "Where can I download Pitaka?",
-    a: "You can download the latest Android APK (v1.0.0) directly from GitHub Releases. A Google Play Store release is coming soon.",
+    a: "Pitaka is coming soon to Google Play for Android. Stay tuned here for launch updates.",
   },
   {
     q: "Is Pitaka free? Are there ads?",

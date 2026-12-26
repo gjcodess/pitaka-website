@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useLeatherTheme } from "../context/ThemeContext";
-import { GITHUB_RELEASES_URL } from "../data/presets";
 import { hexToRgba, LEATHER_FINISHES } from "../theme/finishes";
 import { Icon } from "./Icon";
 import { DarkLeatherSurface, LightLeatherSurface, SaffianoSurface } from "./LeatherSurface";
@@ -216,23 +215,21 @@ export function Header() {
             )}
           </div>
 
-          {/* Primary Download button */}
-          <a
-            href={GITHUB_RELEASES_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="pitaka-press pitaka-shadow-soft relative hidden h-10 items-center gap-2 overflow-hidden rounded-[13px] border px-4 text-[13.5px] font-semibold text-white no-underline sm:inline-flex"
+          {/* Google Play Coming Soon pill */}
+          <span
+            aria-label="Google Play — Coming soon"
+            className="pitaka-shadow-soft relative hidden h-10 select-none items-center gap-2 overflow-hidden rounded-[13px] border px-4 text-[13px] font-semibold text-white sm:inline-flex"
             style={{
               borderColor: finish.edge,
               backgroundColor: finish.colors[1],
             }}
           >
             <DarkLeatherSurface radius={13} doubleStitch={false} insetOuter={2.5} />
-            <span className="relative z-10 inline-flex items-center gap-1.5">
-              <Icon name="download" size={15} color="#ffffff" strokeWidth={2.2} />
-              Download
+            <span className="relative z-10 inline-flex items-center gap-2">
+              <Icon name="play-store" size={14} color="#ffffff" />
+              Google Play · Soon
             </span>
-          </a>
+          </span>
 
           {/* Mobile Hamburger */}
           <button
@@ -296,11 +293,9 @@ export function Header() {
             >
               Terms &amp; Conditions
             </Link>
-            <a
-              href={GITHUB_RELEASES_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="relative mt-2 inline-flex h-11 items-center justify-center gap-2 overflow-hidden rounded-[14px] border text-[14px] font-semibold text-white no-underline"
+            <div
+              aria-label="Google Play — Coming soon"
+              className="relative mt-2 inline-flex h-11 select-none items-center justify-center gap-2 overflow-hidden rounded-[14px] border text-[13.5px] font-semibold text-white"
               style={{
                 borderColor: finish.edge,
                 backgroundColor: finish.colors[1],
@@ -308,10 +303,10 @@ export function Header() {
             >
               <DarkLeatherSurface radius={14} doubleStitch={false} insetOuter={2.5} />
               <span className="relative z-10 inline-flex items-center gap-2">
-                <Icon name="github" size={16} color="#ffffff" />
-                Download APK (GitHub Releases)
+                <Icon name="play-store" size={15} color="#ffffff" />
+                Coming soon on Google Play
               </span>
-            </a>
+            </div>
           </div>
         </div>
       )}

@@ -110,6 +110,4 @@ export const WIDGET_PREVIEWS = [
   },
 ] as const;
 
-export const GITHUB_RELEASES_URL = "https://github.com/gjcodess/my-wallet/releases";
-export const GITHUB_REPO_URL = "https://github.com/gjcodess/my-wallet";
 export const APP_VERSION = "1.0.0";

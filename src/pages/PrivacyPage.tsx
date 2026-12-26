@@ -57,7 +57,7 @@ const PRIVACY_SECTIONS = [
   {
     heading: "7. Contact",
     paragraphs: [
-      "If you have any questions about this Data Privacy Policy or how Pitaka handles data on your device, reach out via the Contact section on our homepage or through the official GitHub repository.",
+      "If you have any questions about this Data Privacy Policy or how Pitaka handles data on your device, reach out via the Contact section on our homepage.",
     ],
   },
 ];

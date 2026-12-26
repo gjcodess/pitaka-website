@@ -397,8 +397,7 @@ export function HowItWorksPage() {
               Ready to pocket your finances?
             </h2>
             <p className="mx-auto mt-3 max-w-[500px] text-[15.5px] leading-relaxed text-white/80">
-              Grab the latest Android APK from GitHub Releases today. Google Play listing is on
-              the way.
+              Pitaka is coming soon to Google Play for Android. Stay tuned for the official launch.
             </p>
             <div className="mt-8">
               <DownloadCtaGroup centered />

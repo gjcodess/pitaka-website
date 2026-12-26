@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useLeatherTheme } from "../context/ThemeContext";
-import { GITHUB_RELEASES_URL, GITHUB_REPO_URL } from "../data/presets";
 import { hexToRgba } from "../theme/finishes";
 import { Icon } from "./Icon";
 import { DarkLeatherSurface, SaffianoSurface } from "./LeatherSurface";
@@ -64,17 +63,6 @@ export function Footer() {
                     How it Works
                   </Link>
                 </li>
-                <li>
-                  <a
-                    href={GITHUB_RELEASES_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="no-underline transition-opacity hover:opacity-100"
-                    style={{ color: "var(--pitaka-muted)" }}
-                  >
-                    Releases (APK)
-                  </a>
-                </li>
               </ul>
             </div>
 
@@ -101,17 +89,6 @@ export function Footer() {
                   >
                     FAQ
                   </Link>
-                </li>
-                <li>
-                  <a
-                    href={GITHUB_REPO_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="no-underline transition-opacity hover:opacity-100"
-                    style={{ color: "var(--pitaka-muted)" }}
-                  >
-                    GitHub
-                  </a>
                 </li>
               </ul>
             </div>
