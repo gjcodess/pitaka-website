@@ -127,8 +127,8 @@ export function HomePage() {
   return (
     <main className="pitaka-canvas-pattern">
       {/* HERO SECTION */}
-      <section className="mx-auto max-w-[1180px] px-5 pb-16 pt-10 sm:px-8 sm:pb-24 sm:pt-14">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">
+      <section className="mx-auto flex min-h-[calc(100svh-74px)] max-w-[1180px] items-center px-5 py-10 sm:px-8 sm:py-12">
+        <div className="grid w-full items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">
           {/* Left Copy Column */}
           <div className="pitaka-hero-enter">
             <h1
