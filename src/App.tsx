@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { Analytics } from "@vercel/analytics/react";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { LeatherThemeProvider } from "./context/ThemeContext";
@@ -38,6 +39,7 @@ export function App() {
           </div>
           <Footer />
         </div>
+        <Analytics />
       </BrowserRouter>
     </LeatherThemeProvider>
   );
