@@ -393,8 +393,8 @@ export function HomePage() {
                 </div>
               </div>
 
-              {/* Slide 2: Interactive Wallet (overflow-hidden stops drop-shadow from bleeding onto Slide 1) */}
-              <div className="flex w-full shrink-0 snap-center flex-col items-center justify-center overflow-hidden px-5 py-2 sm:px-8">
+              {/* Slide 2: Interactive Wallet (pb-6 pt-3 keeps card shadow fully unclipped; overflow-hidden isolates left edge) */}
+              <div className="flex w-full shrink-0 snap-center flex-col items-center justify-center overflow-hidden px-6 pb-6 pt-3 sm:px-8">
                 <div
                   className="w-full"
                   style={{
@@ -411,7 +411,7 @@ export function HomePage() {
             </div>
 
             {/* Live Progress Indicator Dots */}
-            <div className="mt-3 flex items-center justify-center gap-2" aria-hidden="true">
+            <div className="mt-0 flex items-center justify-center gap-2" aria-hidden="true">
               {[0, 1].map((idx) => {
                 const factor = idx === 0 ? 1 - heroProgress : heroProgress;
                 return (
