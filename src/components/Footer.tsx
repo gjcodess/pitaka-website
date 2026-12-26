@@ -24,25 +24,11 @@ export function Footer() {
           <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
             {/* Brand Column */}
             <div>
-              <Link to="/" className="inline-flex items-center gap-2.5 no-underline">
-                <span
-                  className="relative inline-flex h-10 w-10 items-center justify-center overflow-hidden rounded-[13px] border"
-                  style={{
-                    borderColor: finish.edge,
-                    backgroundColor: finish.colors[1],
-                  }}
-                >
-                  <DarkLeatherSurface radius={13} doubleStitch={false} insetOuter={2.5} />
-                  <img
-                    src="/assets/brand/pitaka-wallet-mark-white.webp"
-                    alt=""
-                    className="relative z-10 h-6 w-6 object-contain"
-                  />
-                </span>
+              <Link to="/" className="inline-flex items-center no-underline" aria-label="Pitaka Home">
                 <img
                   src={finish.titleAsset}
                   alt="Pitaka"
-                  className="h-7 w-auto object-contain"
+                  className="h-11 w-auto object-contain object-left sm:h-12"
                 />
               </Link>
               <p
