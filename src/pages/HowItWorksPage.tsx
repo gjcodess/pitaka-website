@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AppShowcaseGallery } from "../components/AppShowcaseGallery";
 import { Icon } from "../components/Icon";
 import { DarkLeatherCard, LightLeatherCard, SaffianoSurface } from "../components/LeatherSurface";
 import { Reveal } from "../components/Reveal";
@@ -177,6 +178,11 @@ export function HowItWorksPage() {
           </div>
         </div>
       </section>
+
+      {/* Real App Screenshots & Play Store Posters */}
+      <Reveal>
+        <AppShowcaseGallery />
+      </Reveal>
 
       {/* Supported 25 PH Wallets & Banks */}
       <section className="mx-auto max-w-[1180px] px-5 py-16 sm:px-8">
