@@ -172,9 +172,9 @@ export function Footer() {
               color: "var(--pitaka-muted)",
             }}
           >
-            <p className="m-0">© 2026 Pitaka. All rights reserved.</p>
+            <p className="m-0">© {new Date().getFullYear()} Pitaka. All rights reserved.</p>
             <p className="m-0">
-              Crafted with care by <span className="font-semibold" style={{ color: "var(--pitaka-ink)" }}>gjcodes</span> · v1.0.0
+              Crafted with care by <span className="font-semibold" style={{ color: "var(--pitaka-ink)" }}>gjcodes</span>
             </p>
           </div>
         </div>
