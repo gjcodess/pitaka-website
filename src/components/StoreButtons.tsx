@@ -16,15 +16,15 @@ export function DownloadCtaGroup({
 
   return (
     <div
-      className={`flex flex-wrap items-center gap-3 ${centered ? "justify-center" : "justify-start"}`}
+      className={`flex flex-wrap items-center gap-2.5 sm:gap-3 ${centered ? "justify-center" : "justify-start"}`}
     >
       {/* Primary GitHub Releases APK Download */}
       <a
         href={GITHUB_RELEASES_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className={`pitaka-press pitaka-shadow-card relative inline-flex items-center gap-2.5 overflow-hidden border font-semibold text-white no-underline ${
-          isSm ? "rounded-2xl px-4 py-2.5 text-sm" : "rounded-[18px] px-5 py-3 text-[15px]"
+        className={`pitaka-press pitaka-shadow-card relative inline-flex max-w-full items-center gap-2.5 overflow-hidden border font-semibold text-white no-underline ${
+          isSm ? "rounded-2xl px-4 py-2.5 text-sm" : "rounded-[18px] px-4 py-2.5 text-[14px] sm:px-5 sm:py-3 sm:text-[15px]"
         }`}
         style={{
           borderColor: finish.edge,
@@ -46,8 +46,8 @@ export function DownloadCtaGroup({
       {/* Google Play Coming Soon Badge */}
       <div
         aria-label="Google Play — Coming soon"
-        className={`relative inline-flex select-none items-center gap-2.5 overflow-hidden border ${
-          isSm ? "rounded-2xl px-4 py-2.5 text-sm" : "rounded-[18px] px-5 py-3 text-[15px]"
+        className={`relative inline-flex max-w-full select-none items-center gap-2.5 overflow-hidden border ${
+          isSm ? "rounded-2xl px-4 py-2.5 text-sm" : "rounded-[18px] px-4 py-2.5 text-[14px] sm:px-5 sm:py-3 sm:text-[15px]"
         }`}
         style={{
           borderColor: hexToRgba(finish.accent, 0.24),

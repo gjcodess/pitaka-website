@@ -305,7 +305,7 @@ export function HowItWorksPage() {
 
               <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:max-w-[700px]">
                 {WIDGET_PREVIEWS.slice(3).map((w) => (
-                  <div key={w.id} className="flex items-start gap-4">
+                  <div key={w.id} className="flex flex-col items-start gap-3 sm:flex-row sm:gap-4">
                     <img
                       src={w.image}
                       alt={`${w.name} ${w.size} widget`}
@@ -351,7 +351,7 @@ export function HowItWorksPage() {
                   type="button"
                   onClick={() => setOpenTip(isOpen ? null : item.title)}
                   aria-expanded={isOpen}
-                  className="pitaka-shadow-soft relative overflow-hidden rounded-[20px] border bg-white px-5 py-4 text-left transition-all"
+                  className="pitaka-shadow-soft relative min-w-0 overflow-hidden rounded-[20px] border bg-white px-4 py-3.5 text-left transition-all sm:px-5 sm:py-4"
                   style={{ borderColor: hexToRgba(finish.accent, isOpen ? 0.34 : 0.16) }}
                 >
                   <div className="flex items-center justify-between gap-3">

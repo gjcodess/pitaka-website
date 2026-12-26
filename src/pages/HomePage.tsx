@@ -127,12 +127,12 @@ export function HomePage() {
   return (
     <main className="pitaka-canvas-pattern">
       {/* HERO SECTION */}
-      <section className="mx-auto flex min-h-[calc(100svh-74px)] max-w-[1180px] items-center px-5 py-10 sm:px-8 sm:py-12">
-        <div className="grid w-full items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">
+      <section className="mx-auto flex min-h-[calc(100svh-74px)] max-w-[1180px] items-center overflow-x-clip px-5 py-8 sm:px-8 sm:py-12">
+        <div className="grid w-full min-w-0 items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">
           {/* Left Copy Column */}
-          <div className="pitaka-hero-enter">
+          <div className="pitaka-hero-enter min-w-0">
             <h1
-              className="text-[42px] font-extrabold leading-[1.04] tracking-[-0.035em] sm:text-[58px] lg:text-[64px]"
+              className="text-[clamp(2.1rem,9.5vw,4rem)] font-extrabold leading-[1.05] tracking-[-0.035em]"
               style={{ color: "var(--pitaka-ink)" }}
             >
               Every peso,
@@ -174,7 +174,7 @@ export function HomePage() {
                 <span style={{ color: finish.accent }}>{finish.label}</span>
               </div>
               <div
-                className="flex flex-wrap items-center gap-2"
+                className="flex flex-wrap items-center gap-1.5 sm:gap-2"
                 role="radiogroup"
                 aria-label="Choose leather finish"
               >
@@ -189,7 +189,7 @@ export function HomePage() {
                       aria-label={`${item.label} leather finish`}
                       title={item.label}
                       onClick={() => setFinishId(item.id)}
-                      className="relative flex h-9 w-9 items-center justify-center rounded-full border-2 transition-transform duration-150 hover:scale-105 active:scale-95"
+                      className="relative flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-full border-2 transition-transform duration-150 hover:scale-105 active:scale-95 sm:h-9 sm:w-9"
                       style={{
                         borderColor: active ? item.accent : "transparent",
                         padding: 2,
@@ -216,16 +216,16 @@ export function HomePage() {
           </div>
 
           {/* Right Interactive Stitched Leather Wallet */}
-          <div className="pitaka-hero-enter" style={{ animationDelay: "120ms" }}>
+          <div className="pitaka-hero-enter min-w-0" style={{ animationDelay: "120ms" }}>
             <PhysicalWalletHero />
           </div>
         </div>
       </section>
 
       {/* "WHAT DOES 'PITAKA' MEAN?" INTRO BAND (Abono-inspired 2-column format) */}
-      <section className="mx-auto max-w-[1180px] px-5 py-14 sm:px-8 sm:py-20">
+      <section className="mx-auto max-w-[1180px] overflow-x-clip px-5 py-14 sm:px-8 sm:py-20">
         <Reveal>
-          <div className="grid items-center gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:gap-12">
+          <div className="grid min-w-0 items-center gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:gap-12">
             <DarkLeatherCard radius={28} className="p-7 sm:p-9">
               <p className="text-[12px] font-semibold tracking-wider text-white/65 uppercase">
                 pi·ta·ka · noun (Filipino)
@@ -330,12 +330,12 @@ export function HomePage() {
             style={{ borderColor: hexToRgba(finish.accent, 0.2) }}
           />
 
-          <div className="flex flex-col gap-16 lg:gap-24">
+          <div className="flex flex-col gap-14 lg:gap-24">
             {TIMELINE_FEATURES.map((feat, idx) => {
               const reversed = idx % 2 === 1;
               return (
                 <Reveal key={feat.id}>
-                  <div className="relative grid items-center gap-8 lg:grid-cols-2 lg:gap-20">
+                  <div className="relative grid min-w-0 items-center gap-8 lg:grid-cols-2 lg:gap-20">
                     {/* Spine Node */}
                     <span
                       aria-hidden="true"
@@ -348,7 +348,7 @@ export function HomePage() {
                     />
 
                     {/* Text Side */}
-                    <div className={reversed ? "lg:order-2 lg:pl-4" : "lg:pr-4"}>
+                    <div className={`min-w-0 ${reversed ? "lg:order-2 lg:pl-4" : "lg:pr-4"}`}>
                       <h3
                         className="text-[24px] font-extrabold leading-[1.18] tracking-[-0.025em] sm:text-[28px]"
                         style={{ color: "var(--pitaka-ink)" }}
@@ -384,7 +384,7 @@ export function HomePage() {
                     </div>
 
                     {/* Visual Side */}
-                    <div className={reversed ? "lg:order-1 lg:pr-4" : "lg:pl-4"}>{feat.visual}</div>
+                    <div className={`min-w-0 ${reversed ? "lg:order-1 lg:pr-4" : "lg:pl-4"}`}>{feat.visual}</div>
                   </div>
                 </Reveal>
               );
@@ -438,7 +438,7 @@ export function HomePage() {
                 </span>
               </div>
 
-              <div className="mt-8 grid grid-cols-3 gap-3 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-9">
+              <div className="mt-8 grid grid-cols-3 gap-2.5 sm:gap-3 md:grid-cols-5 lg:grid-cols-9">
                 {LEATHER_FINISHES.map((item) => {
                   const active = item.id === finishId;
                   return (

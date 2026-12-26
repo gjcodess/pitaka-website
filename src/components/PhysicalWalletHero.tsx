@@ -163,7 +163,7 @@ export function PhysicalWalletHero() {
   );
 
   return (
-    <div className="relative mx-auto w-full max-w-[388px] select-none">
+    <div className="relative mx-auto w-full min-w-0 max-w-[388px] select-none">
       {/* Top interactive status bar — always above the 3D wallet layer */}
       <div className="relative z-40 mb-4 flex items-center justify-between gap-2 px-1">
         <span
@@ -447,10 +447,10 @@ export function PhysicalWalletHero() {
                     <img
                       src={`/assets/wordmarks/${card.key}.webp`}
                       alt={card.name}
-                      className="h-[16px] w-auto max-w-[110px] object-contain object-left"
+                      className="h-[14px] w-auto max-w-[96px] object-contain object-left sm:h-[16px] sm:max-w-[110px]"
                       style={{ filter: "brightness(0) invert(1)" }}
                     />
-                    <span className="tabular-nums text-[13.5px] font-bold leading-none tracking-tight text-white">
+                    <span className="tabular-nums text-[12px] font-bold leading-none tracking-tight text-white sm:text-[13.5px]">
                       {hidden ? "₱ •••••" : `₱${card.sampleBalance}`}
                     </span>
                   </div>
@@ -506,14 +506,14 @@ export function PhysicalWalletHero() {
               <span className="text-[10px] font-medium leading-none tracking-wide text-white/70">
                 Available funds
               </span>
-              <div className="tabular-nums mt-0.5 text-[24px] font-extrabold leading-[1.06] tracking-tight text-[#f0f1eb] sm:text-[26px]">
+              <div className="tabular-nums mt-0.5 text-[22px] font-extrabold leading-[1.06] tracking-tight text-[#f0f1eb] sm:text-[26px]">
                 {hidden ? (
                   "₱ ••••••"
                 ) : (
                   <>
-                    <span className="text-[15px] font-bold">₱&thinsp;</span>
+                    <span className="text-[14px] font-bold sm:text-[15px]">₱&thinsp;</span>
                     {totals.parts.whole}
-                    <span className="text-[15px] font-bold opacity-55">.{totals.parts.cents}</span>
+                    <span className="text-[14px] font-bold opacity-55 sm:text-[15px]">.{totals.parts.cents}</span>
                   </>
                 )}
               </div>
@@ -551,7 +551,7 @@ export function PhysicalWalletHero() {
 
       {/* Flash-card mini readout strip beneath wallet — glides smoothly with wallet state */}
       <div
-        className="pitaka-shadow-card relative mt-2 flex items-center justify-between gap-3 overflow-hidden rounded-2xl border bg-white px-4 py-3"
+        className="pitaka-shadow-card relative mt-2 flex items-center justify-between gap-2 overflow-hidden rounded-2xl border bg-white px-3 py-2.5 sm:gap-3 sm:px-4 sm:py-3"
         style={{
           borderColor: hexToRgba(finish.accent, 0.2),
           transform: isCentered ? "translateY(-54px)" : "translateY(0px)",
@@ -569,7 +569,8 @@ export function PhysicalWalletHero() {
               {selectedCard.name}
             </p>
             <p className="truncate text-[11.5px]" style={{ color: "var(--pitaka-muted)" }}>
-              {selectedCard.sampleAccount} · Tap a card
+              {selectedCard.sampleAccount}
+              <span className="hidden sm:inline"> · Tap a card</span>
             </p>
           </div>
         </div>

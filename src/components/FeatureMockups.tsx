@@ -141,11 +141,11 @@ export function MockupDailyLog() {
         {rows.map((row) => (
           <div
             key={row.title}
-            className="flex items-center gap-3 rounded-2xl border bg-white px-3.5 py-2.5"
+            className="flex items-center gap-2.5 rounded-2xl border bg-white px-3 py-2.5 sm:gap-3 sm:px-3.5"
             style={{ borderColor: hexToRgba(finish.accent, 0.14) }}
           >
             <span
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl sm:h-9 sm:w-9"
               style={{
                 backgroundColor:
                   row.tone === "income"
@@ -161,19 +161,19 @@ export function MockupDailyLog() {
                       : "#9e3c42",
               }}
             >
-              <Icon name={row.icon} size={16} color="currentColor" />
+              <Icon name={row.icon} size={15} color="currentColor" />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="flex items-center gap-1.5 truncate text-[13px] font-semibold" style={{ color: "var(--pitaka-ink)" }}>
-                {row.title}
-                {row.hasClip && <Icon name="paperclip" size={12} color={finish.accent} />}
+              <p className="flex min-w-0 items-center gap-1 text-[12.5px] font-semibold sm:text-[13px]" style={{ color: "var(--pitaka-ink)" }}>
+                <span className="truncate">{row.title}</span>
+                {row.hasClip && <Icon name="paperclip" size={12} color={finish.accent} className="shrink-0" />}
               </p>
-              <p className="truncate text-[11.5px]" style={{ color: "var(--pitaka-muted)" }}>
+              <p className="truncate text-[11px] sm:text-[11.5px]" style={{ color: "var(--pitaka-muted)" }}>
                 {row.wallet}
               </p>
             </div>
             <span
-              className="tabular-nums shrink-0 text-[13px] font-bold"
+              className="tabular-nums shrink-0 text-[12px] font-bold sm:text-[13px]"
               style={{
                 color:
                   row.tone === "income"
@@ -231,13 +231,13 @@ export function MockupAiQuickLog() {
         ))}
       </div>
 
-      <div className="mt-4 flex items-center justify-between gap-2 text-[11px] text-white/75">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[11px] text-white/75">
         <span className="inline-flex items-center gap-1.5">
           <Icon name="shield" size={13} color="#6ee7b7" />
           Balances &amp; receipts never sent
         </span>
         <span
-          className="rounded-lg bg-white px-2.5 py-1 text-[11px] font-bold"
+          className="shrink-0 rounded-lg bg-white px-2.5 py-1 text-[11px] font-bold"
           style={{ color: finish.accent }}
         >
           Save 3 drafts
@@ -258,16 +258,16 @@ export function MockupBudgetsTreemap() {
 
   return (
     <LightLeatherCard radius={24} doubleStitch className="p-5">
-      <div className="mb-3 flex items-baseline justify-between">
+      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
         <div>
           <p className="text-[11px] font-semibold uppercase" style={{ color: "var(--pitaka-muted)" }}>
             June Spending Budget
           </p>
-          <p className="tabular-nums text-[22px] font-extrabold leading-tight" style={{ color: "var(--pitaka-ink)" }}>
-            ₱14,630 <span className="text-[13px] font-medium" style={{ color: "var(--pitaka-muted)" }}>of ₱21,500</span>
+          <p className="tabular-nums text-[20px] font-extrabold leading-tight sm:text-[22px]" style={{ color: "var(--pitaka-ink)" }}>
+            ₱14,630 <span className="text-[12.5px] font-medium sm:text-[13px]" style={{ color: "var(--pitaka-muted)" }}>of ₱21,500</span>
           </p>
         </div>
-        <span className="tabular-nums rounded-full bg-[#e1f1e5] px-2.5 py-1 text-[11.5px] font-bold text-[#13613c]">
+        <span className="tabular-nums shrink-0 rounded-full bg-[#e1f1e5] px-2.5 py-1 text-[11.5px] font-bold text-[#13613c]">
           68% used
         </span>
       </div>
@@ -348,12 +348,12 @@ export function MockupWidgetsPreview() {
   const { finish } = useLeatherTheme();
   return (
     <LightLeatherCard radius={24} doubleStitch className="p-5">
-      <div className="mb-3 flex items-center justify-between">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <span className="text-[13px] font-bold" style={{ color: "var(--pitaka-ink)" }}>
           Android Home-Screen Widgets
         </span>
         <span
-          className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+          className="shrink-0 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
           style={{ backgroundColor: hexToRgba(finish.accent, 0.1), color: finish.accent }}
         >
           4×2 &amp; 2×2
