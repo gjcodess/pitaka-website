@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
   MockupAiQuickLog,
@@ -105,6 +105,36 @@ export function HomePage() {
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
+  // Mobile hero slider state (0 = Overview, 1 = Wallet)
+  const [heroSlide, setHeroSlide] = useState<0 | 1>(0);
+  const sliderRef = useRef<HTMLDivElement>(null);
+  const [isDesktop, setIsDesktop] = useState<boolean>(() =>
+    typeof window !== "undefined" ? window.matchMedia("(min-width: 1024px)").matches : true
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const onChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
+    setIsDesktop(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  const goToHeroSlide = useCallback((idx: 0 | 1) => {
+    setHeroSlide(idx);
+    const el = sliderRef.current;
+    if (el) {
+      el.scrollTo({ left: idx * el.clientWidth, behavior: "smooth" });
+    }
+  }, []);
+
+  const handleSliderScroll = useCallback(() => {
+    const el = sliderRef.current;
+    if (!el || el.clientWidth === 0) return;
+    const nextIdx: 0 | 1 = el.scrollLeft >= el.clientWidth * 0.5 ? 1 : 0;
+    setHeroSlide((prev) => (prev === nextIdx ? prev : nextIdx));
+  }, []);
+
   useEffect(() => {
     if (location.hash === "#contact") {
       const target = document.getElementById("contact");
@@ -127,54 +157,218 @@ export function HomePage() {
   return (
     <main className="pitaka-canvas-pattern">
       {/* HERO SECTION */}
-      <section className="mx-auto flex min-h-[calc(100svh-74px)] max-w-[1180px] items-center overflow-x-clip px-5 py-8 sm:px-8 sm:py-12">
-        <div className="grid w-full min-w-0 items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">
-          {/* Left Copy Column */}
-          <div className="pitaka-hero-enter min-w-0">
-            <h1
-              className="text-[clamp(2.1rem,9.5vw,4rem)] font-extrabold leading-[1.05] tracking-[-0.035em]"
-              style={{ color: "var(--pitaka-ink)" }}
-            >
-              Every peso,
-              <br />
-              neatly pocketed.
-            </h1>
-            <p
-              className="mt-5 max-w-[520px] text-[16px] leading-[1.68] sm:text-[17.5px]"
-              style={{ color: "var(--pitaka-muted)" }}
-            >
-              Pitaka is a handcrafted, offline-first leather wallet for Android. Group your cash,
-              GCash, Maya, bank cards, budgets, bills, and PayLater inside tactile stitched
-              pockets—stored privately on your device.
-            </p>
+      <section className="mx-auto flex min-h-[calc(100svh-74px)] max-w-[1180px] items-center overflow-x-clip px-5 py-6 sm:px-8 sm:py-10 lg:py-12">
+        {isDesktop ? (
+          <div className="grid w-full min-w-0 items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">
+            {/* Left Copy Column */}
+            <div className="pitaka-hero-enter min-w-0">
+              <h1
+                className="text-[clamp(2.1rem,9.5vw,4rem)] font-extrabold leading-[1.05] tracking-[-0.035em]"
+                style={{ color: "var(--pitaka-ink)" }}
+              >
+                Every peso,
+                <br />
+                neatly pocketed.
+              </h1>
+              <p
+                className="mt-5 max-w-[520px] text-[16px] leading-[1.68] sm:text-[17.5px]"
+                style={{ color: "var(--pitaka-muted)" }}
+              >
+                Pitaka is a handcrafted, offline-first leather wallet for Android. Group your cash,
+                GCash, Maya, bank cards, budgets, bills, and PayLater inside tactile stitched
+                pockets—stored privately on your device.
+              </p>
 
-            <div className="mt-8">
-              <DownloadCtaGroup />
-              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13.5px] font-semibold">
-                <Link
-                  to="/how-it-works"
-                  className="inline-flex items-center gap-1.5 no-underline transition-opacity hover:opacity-80"
-                  style={{ color: finish.accent }}
+              <div className="mt-8">
+                <DownloadCtaGroup />
+                <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13.5px] font-semibold">
+                  <Link
+                    to="/how-it-works"
+                    className="inline-flex items-center gap-1.5 no-underline transition-opacity hover:opacity-80"
+                    style={{ color: finish.accent }}
+                  >
+                    See how it works
+                    <Icon name="arrow-right" size={15} color={finish.accent} strokeWidth={2.2} />
+                  </Link>
+                </div>
+              </div>
+
+              {/* Live 9-Leather-Finish Swatch Bar */}
+              <div className="mt-9">
+                <div className="mb-2.5 flex items-center gap-2 text-[12.5px] font-semibold">
+                  <Icon name="palette" size={14} color={finish.accent} />
+                  <span style={{ color: "var(--pitaka-ink)" }}>Try the 9 leather finishes:</span>
+                  <span style={{ color: finish.accent }}>{finish.label}</span>
+                </div>
+                <div
+                  className="flex flex-wrap items-center gap-2"
+                  role="radiogroup"
+                  aria-label="Choose leather finish"
                 >
-                  See how it works
-                  <Icon name="arrow-right" size={15} color={finish.accent} strokeWidth={2.2} />
-                </Link>
-                <span className="inline-flex items-center gap-1.5" style={{ color: "var(--pitaka-muted)" }}>
-                  <Icon name="shield" size={14} color={finish.accent} />
-                  No account required · Zero ads
-                </span>
+                  {LEATHER_FINISHES.map((item) => {
+                    const active = item.id === finishId;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={active}
+                        aria-label={`${item.label} leather finish`}
+                        title={item.label}
+                        onClick={() => setFinishId(item.id)}
+                        className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 transition-transform duration-150 hover:scale-105 active:scale-95"
+                        style={{
+                          borderColor: active ? item.accent : "transparent",
+                          padding: 2,
+                        }}
+                      >
+                        <span
+                          className="flex h-full w-full items-center justify-center rounded-full border"
+                          style={{
+                            background: `linear-gradient(140deg, ${item.colors[0]}, ${item.colors[1]}, ${item.colors[2]})`,
+                            borderColor: item.edge,
+                            boxShadow: `inset 0 0 0 1.5px ${hexToRgba(item.thread, 0.55)}`,
+                          }}
+                        >
+                          {active && <Icon name="check" size={12} color="#ffffff" strokeWidth={3} />}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+                <p className="mt-2 text-[12.5px]" style={{ color: "var(--pitaka-muted)" }}>
+                  {finish.tagline}
+                </p>
               </div>
             </div>
 
-            {/* Live 9-Leather-Finish Swatch Bar */}
-            <div className="mt-9">
-              <div className="mb-2.5 flex items-center gap-2 text-[12.5px] font-semibold">
-                <Icon name="palette" size={14} color={finish.accent} />
-                <span style={{ color: "var(--pitaka-ink)" }}>Try the 9 leather finishes:</span>
+            {/* Right Interactive Stitched Leather Wallet */}
+            <div className="pitaka-hero-enter min-w-0" style={{ animationDelay: "120ms" }}>
+              <PhysicalWalletHero />
+            </div>
+          </div>
+        ) : (
+          /* Mobile / Tablet Swipeable Hero Slider (starts on Overview) + Pinned 9 Leather Finishes */
+          <div className="flex w-full min-w-0 flex-col">
+            {/* Segmented Pill Toggle */}
+            <div
+              className="pitaka-shadow-soft mx-auto mb-4 inline-flex items-center rounded-full border bg-white p-1"
+              style={{ borderColor: hexToRgba(finish.accent, 0.18) }}
+              role="tablist"
+              aria-label="Hero view"
+            >
+              {(["Overview", "Wallet"] as const).map((label, idx) => {
+                const active = heroSlide === idx;
+                return (
+                  <button
+                    key={label}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => goToHeroSlide(idx as 0 | 1)}
+                    className="relative rounded-full px-5 py-1.5 text-[13px] font-semibold transition-all duration-200"
+                    style={{
+                      backgroundColor: active ? finish.colors[1] : "transparent",
+                      color: active ? "#ffffff" : "var(--pitaka-muted)",
+                    }}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Horizontal Swipe Carousel (edge-to-edge on mobile, each slide isolates its own shadow) */}
+            <div
+              ref={sliderRef}
+              onScroll={handleSliderScroll}
+              className="no-scrollbar -mx-5 flex w-[calc(100%+2.5rem)] snap-x snap-mandatory overflow-x-auto scroll-smooth sm:-mx-8 sm:w-[calc(100%+4rem)]"
+            >
+              {/* Slide 1: Overview */}
+              <div className="flex w-full shrink-0 snap-center flex-col items-center justify-center px-5 text-center sm:px-8">
+                <div className="pitaka-hero-enter flex w-full min-w-0 flex-col items-center">
+                  <h1
+                    className="text-[clamp(2.1rem,9.5vw,3.3rem)] font-extrabold leading-[1.05] tracking-[-0.035em]"
+                    style={{ color: "var(--pitaka-ink)" }}
+                  >
+                    Every peso,
+                    <br />
+                    neatly pocketed.
+                  </h1>
+                  <p
+                    className="mx-auto mt-4 max-w-[460px] text-[15.5px] leading-[1.66]"
+                    style={{ color: "var(--pitaka-muted)" }}
+                  >
+                    Pitaka is a handcrafted, offline-first leather wallet for Android. Group your
+                    cash, GCash, Maya, bank cards, budgets, bills, and PayLater inside tactile
+                    stitched pockets—stored privately on your device.
+                  </p>
+
+                  <div className="mt-6 flex w-full flex-col items-center">
+                    <DownloadCtaGroup centered />
+                    <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13.5px] font-semibold">
+                      <Link
+                        to="/how-it-works"
+                        className="inline-flex items-center gap-1.5 no-underline transition-opacity hover:opacity-80"
+                        style={{ color: finish.accent }}
+                      >
+                        See how it works
+                        <Icon name="arrow-right" size={15} color={finish.accent} strokeWidth={2.2} />
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => goToHeroSlide(1)}
+                        className="inline-flex items-center gap-1.5 border-0 bg-transparent p-0 text-[13.5px] font-semibold"
+                        style={{ color: "var(--pitaka-muted)" }}
+                      >
+                        Try the wallet
+                        <Icon name="arrow-right" size={14} color={finish.accent} strokeWidth={2.2} />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Slide 2: Interactive Wallet (overflow-hidden stops drop-shadow from bleeding onto Slide 1) */}
+              <div className="flex w-full shrink-0 snap-center flex-col items-center justify-center overflow-hidden px-5 py-2 sm:px-8">
+                <PhysicalWalletHero />
+              </div>
+            </div>
+
+            {/* Slide Indicator Dots */}
+            <div className="mt-3 flex items-center justify-center gap-2" aria-hidden="true">
+              {[0, 1].map((idx) => {
+                const active = heroSlide === idx;
+                return (
+                  <button
+                    key={idx}
+                    type="button"
+                    tabIndex={-1}
+                    onClick={() => goToHeroSlide(idx as 0 | 1)}
+                    className="h-2 rounded-full border-0 p-0 transition-all duration-250"
+                    style={{
+                      width: active ? 22 : 8,
+                      backgroundColor: active ? finish.colors[1] : hexToRgba(finish.accent, 0.22),
+                    }}
+                  />
+                );
+              })}
+            </div>
+
+            {/* Pinned 9 Leather Finish Swatch Bar (shared across both slides!) */}
+            <div
+              className="mt-4 border-t border-dashed pt-3"
+              style={{ borderColor: hexToRgba(finish.accent, 0.18) }}
+            >
+              <div className="mb-2 flex items-center justify-between gap-2 text-[12px] font-semibold">
+                <span className="inline-flex items-center gap-1.5" style={{ color: "var(--pitaka-ink)" }}>
+                  <Icon name="palette" size={13} color={finish.accent} />
+                  Leather finish
+                </span>
                 <span style={{ color: finish.accent }}>{finish.label}</span>
               </div>
               <div
-                className="flex flex-wrap items-center gap-1.5 sm:gap-2"
+                className="flex items-center justify-between gap-1"
                 role="radiogroup"
                 aria-label="Choose leather finish"
               >
@@ -189,7 +383,7 @@ export function HomePage() {
                       aria-label={`${item.label} leather finish`}
                       title={item.label}
                       onClick={() => setFinishId(item.id)}
-                      className="relative flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-full border-2 transition-transform duration-150 hover:scale-105 active:scale-95 sm:h-9 sm:w-9"
+                      className="relative flex h-[29px] w-[29px] shrink-0 items-center justify-center rounded-full border-2 transition-transform duration-150 active:scale-95"
                       style={{
                         borderColor: active ? item.accent : "transparent",
                         padding: 2,
@@ -203,23 +397,18 @@ export function HomePage() {
                           boxShadow: `inset 0 0 0 1.5px ${hexToRgba(item.thread, 0.55)}`,
                         }}
                       >
-                        {active && <Icon name="check" size={12} color="#ffffff" strokeWidth={3} />}
+                        {active && <Icon name="check" size={11} color="#ffffff" strokeWidth={3} />}
                       </span>
                     </button>
                   );
                 })}
               </div>
-              <p className="mt-2 text-[12.5px]" style={{ color: "var(--pitaka-muted)" }}>
+              <p className="mt-2 text-center text-[11.5px]" style={{ color: "var(--pitaka-muted)" }}>
                 {finish.tagline}
               </p>
             </div>
           </div>
-
-          {/* Right Interactive Stitched Leather Wallet */}
-          <div className="pitaka-hero-enter min-w-0" style={{ animationDelay: "120ms" }}>
-            <PhysicalWalletHero />
-          </div>
-        </div>
+        )}
       </section>
 
       {/* "WHAT DOES 'PITAKA' MEAN?" INTRO BAND (Abono-inspired 2-column format) */}

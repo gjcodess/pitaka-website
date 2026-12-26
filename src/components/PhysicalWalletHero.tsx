@@ -213,7 +213,7 @@ export function PhysicalWalletHero() {
             aspectRatio: `${WIDTH} / ${HEIGHT}`,
             transform: isCentered ? "translateY(-17.8%)" : "translateY(0%)",
             transition: "transform 460ms cubic-bezier(0.22, 1, 0.36, 1)",
-            filter: "drop-shadow(0px 18px 26px rgba(14, 20, 30, 0.22))",
+            filter: "drop-shadow(0px 12px 16px rgba(14, 20, 30, 0.2))",
           }}
         >
           {/* 1. Back Shell (y = 153..403) */}
