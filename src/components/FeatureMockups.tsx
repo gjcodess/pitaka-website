@@ -145,23 +145,10 @@ export function MockupDailyLog() {
             style={{ borderColor: hexToRgba(finish.accent, 0.14) }}
           >
             <span
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl sm:h-9 sm:w-9"
-              style={{
-                backgroundColor:
-                  row.tone === "income"
-                    ? "#e1f1e5"
-                    : row.tone === "transfer"
-                      ? hexToRgba(finish.accent, 0.1)
-                      : "#fbeaea",
-                color:
-                  row.tone === "income"
-                    ? "#13613c"
-                    : row.tone === "transfer"
-                      ? finish.accent
-                      : "#9e3c42",
-              }}
+              className="inline-flex h-7 w-6 shrink-0 items-center justify-center"
+              style={{ color: finish.accent }}
             >
-              <Icon name={row.icon} size={15} color="currentColor" />
+              <Icon name={row.icon} size={18} color="currentColor" strokeWidth={1.9} />
             </span>
             <div className="min-w-0 flex-1">
               <p className="flex min-w-0 items-center gap-1 text-[12.5px] font-semibold sm:text-[13px]" style={{ color: "var(--pitaka-ink)" }}>
