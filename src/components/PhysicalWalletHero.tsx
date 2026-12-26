@@ -149,8 +149,8 @@ export function PhysicalWalletHero() {
 
   return (
     <div className="relative mx-auto w-full max-w-[388px] select-none">
-      {/* Top interactive status bar */}
-      <div className="mb-3 flex items-center justify-between gap-2 px-1">
+      {/* Top interactive status bar — always above the 3D wallet layer */}
+      <div className="relative z-40 mb-3 flex items-center justify-between gap-2 px-1">
         <span
           className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12px] font-semibold"
           style={{
@@ -231,13 +231,12 @@ export function PhysicalWalletHero() {
 
           {/* 2. Double-height 3D Hinged Flap (center strictly at y = HINGE_Y = 153) */}
           <div
-            className="absolute inset-x-0"
+            className="pointer-events-none absolute inset-x-0"
             style={{
               top: pctY(HINGE_Y - FLAP_H),
               height: pctY(FLAP_H * 2),
               zIndex: flapOnTop ? 35 : 5,
               perspective: 1100,
-              pointerEvents: !isOpen ? "auto" : "none",
             }}
           >
             <div
@@ -304,6 +303,7 @@ export function PhysicalWalletHero() {
                 onClick={toggleWallet}
                 aria-label="Open wallet"
                 className="wallet-flap-face absolute inset-x-0 bottom-0 h-1/2 cursor-pointer border-0 bg-transparent p-0"
+                style={{ pointerEvents: !isOpen ? "auto" : "none" }}
               >
                 <svg viewBox={`0 0 ${WIDTH} ${FLAP_H}`} className="h-full w-full">
                   <defs>
