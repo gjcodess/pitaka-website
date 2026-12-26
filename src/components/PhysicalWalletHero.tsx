@@ -62,8 +62,11 @@ export function PhysicalWalletHero() {
   const [selectedKey, setSelectedKey] = useState<string>("bpi");
   const [hidden, setHidden] = useState(false);
 
-  // Two-phase animation states matching PhysicalWallet.tsx sequence
+  // Choreographed multi-phase animation states matching PhysicalWallet.tsx:
+  // On CLOSE: stow cards -> fold flap down -> ONLY THEN glide wallet into the middle
+  // On OPEN:  slide wallet down first -> swing flap open -> fan cards up
   const [isOpen, setIsOpen] = useState(true);
+  const [isCentered, setIsCentered] = useState(false);
   const [cardsOut, setCardsOut] = useState(true);
   const [flapOpen, setFlapOpen] = useState(true);
   const [flapOnTop, setFlapOnTop] = useState(false);
@@ -79,27 +82,39 @@ export function PhysicalWalletHero() {
   const toggleWallet = () => {
     clearTimers();
     if (isOpen) {
-      // CLOSE: 1) Cards stow smoothly down into pocket, 2) flap swings forward & lands on top
+      // CLOSE:
+      // 1) Cards stow smoothly down into pocket (t = 0ms)
+      // 2) Flap swings forward (t = 180ms), crosses 90deg -> lands on top (t = 370ms)
+      // 3) Once flap is safely folded below the top buttons, glide wallet into the vertical middle (t = 440ms)
       setIsOpen(false);
       setCardsOut(false);
       const t1 = window.setTimeout(() => {
         setFlapOpen(false);
-      }, 210);
+      }, 180);
       const t2 = window.setTimeout(() => {
         setFlapOnTop(true);
-      }, 390);
-      timerRef.current = [t1, t2];
+      }, 370);
+      const t3 = window.setTimeout(() => {
+        setIsCentered(true);
+      }, 440);
+      timerRef.current = [t1, t2, t3];
     } else {
-      // OPEN: 1) Flap swings open back, 2) once past halfway, move behind cards & fan cards up
+      // OPEN:
+      // 1) Immediately slide wallet down to create headroom above (t = 0ms)
+      // 2) Start swinging flap open as the wallet moves down (t = 90ms)
+      // 3) Drop flap behind card bay & fan cards smoothly up (t = 300ms / 320ms)
       setIsOpen(true);
-      setFlapOpen(true);
+      setIsCentered(false);
       const t1 = window.setTimeout(() => {
-        setFlapOnTop(false);
-      }, 220);
+        setFlapOpen(true);
+      }, 90);
       const t2 = window.setTimeout(() => {
+        setFlapOnTop(false);
+      }, 300);
+      const t3 = window.setTimeout(() => {
         setCardsOut(true);
-      }, 240);
-      timerRef.current = [t1, t2];
+      }, 320);
+      timerRef.current = [t1, t2, t3];
     }
   };
 
@@ -150,7 +165,7 @@ export function PhysicalWalletHero() {
   return (
     <div className="relative mx-auto w-full max-w-[388px] select-none">
       {/* Top interactive status bar — always above the 3D wallet layer */}
-      <div className="relative z-40 mb-3 flex items-center justify-between gap-2 px-1">
+      <div className="relative z-40 mb-4 flex items-center justify-between gap-2 px-1">
         <span
           className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12px] font-semibold"
           style={{
@@ -196,8 +211,8 @@ export function PhysicalWalletHero() {
           className="relative mx-auto w-full"
           style={{
             aspectRatio: `${WIDTH} / ${HEIGHT}`,
-            transform: isOpen ? "translateY(0%)" : "translateY(-17.8%)",
-            transition: "transform 540ms cubic-bezier(0.22, 1, 0.36, 1)",
+            transform: isCentered ? "translateY(-17.8%)" : "translateY(0%)",
+            transition: "transform 460ms cubic-bezier(0.22, 1, 0.36, 1)",
             filter: "drop-shadow(0px 18px 26px rgba(14, 20, 30, 0.22))",
           }}
         >
@@ -539,8 +554,8 @@ export function PhysicalWalletHero() {
         className="pitaka-shadow-card relative mt-2 flex items-center justify-between gap-3 overflow-hidden rounded-2xl border bg-white px-4 py-3"
         style={{
           borderColor: hexToRgba(finish.accent, 0.2),
-          transform: isOpen ? "translateY(0px)" : "translateY(-54px)",
-          transition: "transform 540ms cubic-bezier(0.22, 1, 0.36, 1)",
+          transform: isCentered ? "translateY(-54px)" : "translateY(0px)",
+          transition: "transform 460ms cubic-bezier(0.22, 1, 0.36, 1)",
         }}
       >
         <div className="flex min-w-0 items-center gap-2.5">
