@@ -105,9 +105,12 @@ export function HomePage() {
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
-  // Mobile hero slider state (0 = Overview, 1 = Wallet)
+  // Mobile hero slider state (0 = Overview, 1 = Wallet) with live continuous scroll progress
   const [heroSlide, setHeroSlide] = useState<0 | 1>(0);
+  const [heroProgress, setHeroProgress] = useState(0);
+  const [isDraggingSlider, setIsDraggingSlider] = useState(false);
   const sliderRef = useRef<HTMLDivElement>(null);
+  const scrollRafRef = useRef<number | null>(null);
   const [isDesktop, setIsDesktop] = useState<boolean>(() =>
     typeof window !== "undefined" ? window.matchMedia("(min-width: 1024px)").matches : true
   );
@@ -117,10 +120,14 @@ export function HomePage() {
     const onChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
     setIsDesktop(mq.matches);
     mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
+    return () => {
+      mq.removeEventListener("change", onChange);
+      if (scrollRafRef.current !== null) cancelAnimationFrame(scrollRafRef.current);
+    };
   }, []);
 
   const goToHeroSlide = useCallback((idx: 0 | 1) => {
+    setIsDraggingSlider(false);
     setHeroSlide(idx);
     const el = sliderRef.current;
     if (el) {
@@ -129,10 +136,16 @@ export function HomePage() {
   }, []);
 
   const handleSliderScroll = useCallback(() => {
-    const el = sliderRef.current;
-    if (!el || el.clientWidth === 0) return;
-    const nextIdx: 0 | 1 = el.scrollLeft >= el.clientWidth * 0.5 ? 1 : 0;
-    setHeroSlide((prev) => (prev === nextIdx ? prev : nextIdx));
+    if (scrollRafRef.current !== null) return;
+    scrollRafRef.current = requestAnimationFrame(() => {
+      scrollRafRef.current = null;
+      const el = sliderRef.current;
+      if (!el || el.clientWidth === 0) return;
+      const progress = Math.max(0, Math.min(1, el.scrollLeft / el.clientWidth));
+      setHeroProgress(progress);
+      const nextIdx: 0 | 1 = progress >= 0.5 ? 1 : 0;
+      setHeroSlide((prev) => (prev === nextIdx ? prev : nextIdx));
+    });
   }, []);
 
   useEffect(() => {
@@ -250,43 +263,94 @@ export function HomePage() {
         ) : (
           /* Mobile / Tablet Swipeable Hero Slider (starts on Overview) + Pinned 9 Leather Finishes */
           <div className="flex w-full min-w-0 flex-col">
-            {/* Segmented Pill Toggle */}
+            {/* Stitched Leather Segmented Control with Live Sliding Thumb */}
             <div
-              className="pitaka-shadow-soft mx-auto mb-4 inline-flex items-center rounded-full border bg-white p-1"
-              style={{ borderColor: hexToRgba(finish.accent, 0.18) }}
+              className="pitaka-shadow-card relative mx-auto mb-4 grid w-[244px] grid-cols-2 items-center overflow-hidden rounded-full border p-[5px]"
+              style={{
+                borderColor: hexToRgba(finish.accent, 0.24),
+                backgroundColor: "#ffffff",
+              }}
               role="tablist"
               aria-label="Hero view"
             >
-              {(["Overview", "Wallet"] as const).map((label, idx) => {
+              <LightLeatherSurface radius={999} doubleStitch={false} insetOuter={2.5} />
+
+              {/* Sliding dark stitched leather thumb synced 1:1 with swipe progress */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-[5px] z-[1]"
+              >
+                <div
+                  className="pitaka-shadow-soft relative h-full w-1/2 overflow-hidden rounded-full border"
+                  style={{
+                    borderColor: finish.edge,
+                    backgroundColor: finish.colors[1],
+                    transform: `translate3d(${heroProgress * 100}%, 0, 0)`,
+                    transition: isDraggingSlider
+                      ? "none"
+                      : "transform 280ms cubic-bezier(0.22, 1, 0.36, 1)",
+                  }}
+                >
+                  <DarkLeatherSurface radius={999} doubleStitch={false} insetOuter={2.5} />
+                </div>
+              </div>
+
+              {(
+                [
+                  { label: "Overview", icon: "home" },
+                  { label: "Wallet", icon: "leather-wallet" },
+                ] as const
+              ).map((tab, idx) => {
                 const active = heroSlide === idx;
                 return (
                   <button
-                    key={label}
+                    key={tab.label}
                     type="button"
                     role="tab"
                     aria-selected={active}
                     onClick={() => goToHeroSlide(idx as 0 | 1)}
-                    className="relative rounded-full px-5 py-1.5 text-[13px] font-semibold transition-all duration-200"
+                    className={`relative z-10 row-start-1 inline-flex h-[38px] items-center justify-center gap-1.5 rounded-full border-0 bg-transparent px-3 text-[13px] font-semibold transition-colors duration-200 ${
+                      idx === 0 ? "col-start-1" : "col-start-2"
+                    }`}
                     style={{
-                      backgroundColor: active ? finish.colors[1] : "transparent",
-                      color: active ? "#ffffff" : "var(--pitaka-muted)",
+                      color: active ? "#ffffff" : "var(--pitaka-ink)",
+                      opacity: active ? 1 : 0.68,
                     }}
                   >
-                    {label}
+                    <Icon
+                      name={tab.icon}
+                      size={14}
+                      color={active ? "#ffffff" : finish.accent}
+                      strokeWidth={2.1}
+                    />
+                    {tab.label}
                   </button>
                 );
               })}
             </div>
 
-            {/* Horizontal Swipe Carousel (edge-to-edge on mobile, each slide isolates its own shadow) */}
+            {/* Horizontal Swipe Carousel (edge-to-edge on mobile, smooth depth parallax) */}
             <div
               ref={sliderRef}
               onScroll={handleSliderScroll}
+              onTouchStart={() => setIsDraggingSlider(true)}
+              onTouchEnd={() => setIsDraggingSlider(false)}
+              onPointerDown={() => setIsDraggingSlider(true)}
+              onPointerUp={() => setIsDraggingSlider(false)}
               className="no-scrollbar -mx-5 flex w-[calc(100%+2.5rem)] snap-x snap-mandatory overflow-x-auto scroll-smooth sm:-mx-8 sm:w-[calc(100%+4rem)]"
             >
               {/* Slide 1: Overview */}
               <div className="flex w-full shrink-0 snap-center flex-col items-center justify-center px-5 text-center sm:px-8">
-                <div className="pitaka-hero-enter flex w-full min-w-0 flex-col items-center">
+                <div
+                  className="pitaka-hero-enter flex w-full min-w-0 flex-col items-center"
+                  style={{
+                    opacity: Math.max(0.35, 1 - heroProgress * 0.72),
+                    transform: `scale(${1 - heroProgress * 0.045})`,
+                    transition: isDraggingSlider
+                      ? "none"
+                      : "transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease",
+                  }}
+                >
                   <h1
                     className="text-[clamp(2.1rem,9.5vw,3.3rem)] font-extrabold leading-[1.05] tracking-[-0.035em]"
                     style={{ color: "var(--pitaka-ink)" }}
@@ -296,7 +360,7 @@ export function HomePage() {
                     neatly pocketed.
                   </h1>
                   <p
-                    className="mx-auto mt-4 max-w-[460px] text-[15.5px] leading-[1.66]"
+                    className="mx-auto mt-3.5 max-w-[460px] text-[15px] leading-[1.64] sm:text-[15.5px]"
                     style={{ color: "var(--pitaka-muted)" }}
                   >
                     Pitaka is a handcrafted, offline-first leather wallet for Android. Group your
@@ -304,9 +368,9 @@ export function HomePage() {
                     stitched pockets—stored privately on your device.
                   </p>
 
-                  <div className="mt-6 flex w-full flex-col items-center">
+                  <div className="mt-5 flex w-full flex-col items-center">
                     <DownloadCtaGroup centered />
-                    <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13.5px] font-semibold">
+                    <div className="mt-3.5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13.5px] font-semibold">
                       <Link
                         to="/how-it-works"
                         className="inline-flex items-center gap-1.5 no-underline transition-opacity hover:opacity-80"
@@ -331,24 +395,39 @@ export function HomePage() {
 
               {/* Slide 2: Interactive Wallet (overflow-hidden stops drop-shadow from bleeding onto Slide 1) */}
               <div className="flex w-full shrink-0 snap-center flex-col items-center justify-center overflow-hidden px-5 py-2 sm:px-8">
-                <PhysicalWalletHero />
+                <div
+                  className="w-full"
+                  style={{
+                    opacity: Math.max(0.35, 0.28 + heroProgress * 0.72),
+                    transform: `scale(${0.955 + heroProgress * 0.045})`,
+                    transition: isDraggingSlider
+                      ? "none"
+                      : "transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease",
+                  }}
+                >
+                  <PhysicalWalletHero />
+                </div>
               </div>
             </div>
 
-            {/* Slide Indicator Dots */}
+            {/* Live Progress Indicator Dots */}
             <div className="mt-3 flex items-center justify-center gap-2" aria-hidden="true">
               {[0, 1].map((idx) => {
-                const active = heroSlide === idx;
+                const factor = idx === 0 ? 1 - heroProgress : heroProgress;
                 return (
                   <button
                     key={idx}
                     type="button"
                     tabIndex={-1}
                     onClick={() => goToHeroSlide(idx as 0 | 1)}
-                    className="h-2 rounded-full border-0 p-0 transition-all duration-250"
+                    className="h-2 rounded-full border-0 p-0"
                     style={{
-                      width: active ? 22 : 8,
-                      backgroundColor: active ? finish.colors[1] : hexToRgba(finish.accent, 0.22),
+                      width: 8 + factor * 16,
+                      backgroundColor:
+                        factor >= 0.5 ? finish.colors[1] : hexToRgba(finish.accent, 0.24),
+                      transition: isDraggingSlider
+                        ? "none"
+                        : "width 240ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease",
                     }}
                   />
                 );
@@ -357,7 +436,7 @@ export function HomePage() {
 
             {/* Pinned 9 Leather Finish Swatch Bar (shared across both slides!) */}
             <div
-              className="mt-4 border-t border-dashed pt-3"
+              className="mt-3.5 border-t border-dashed pb-1 pt-3"
               style={{ borderColor: hexToRgba(finish.accent, 0.18) }}
             >
               <div className="mb-2 flex items-center justify-between gap-2 text-[12px] font-semibold">
